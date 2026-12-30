@@ -186,6 +186,15 @@ section{position:relative;padding:clamp(88px, 12vw, 160px) 0}
 .save:active{transform:scale(.98)}
 .save.done{background:var(--deep)}
 
+.capture{height:150px}
+.capture .photo,.scene .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.scene .photo{transform:scale(1.03);transition:transform 6s var(--ease)}
+.scene.in .photo{transform:scale(1)}
+.capture .scan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--sky),transparent);box-shadow:0 0 18px 4px rgba(207,234,247,.7);z-index:3;animation:scan 2.6s ease-in-out infinite}
+@keyframes scan{0%{top:0}50%{top:calc(100% - 2px)}100%{top:0}}
+.capture::after{content:"Photo credit: Unsplash";position:absolute;right:8px;bottom:6px;font-size:9px;color:#fff;opacity:.85;z-index:4;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.capture[data-mode="voice"]::after,.capture[data-mode="type"]::after{display:none}
+.scene::after{content:"Photo: Unsplash";position:absolute;right:14px;bottom:12px;font-size:11px;color:#fff;opacity:.85;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 /* LIFE */
 #life{background:#fff}
 .life-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px, 6vw, 96px);align-items:center}
@@ -358,6 +367,89 @@ footer{background:#0B141D;color:#A3B3C2;padding:56px 0 calc(40px + env(safe-area
 .foot ul button:hover{color:#fff;background:#17242F}
 .copy{margin-top:36px;padding-top:22px;border-top:1px solid #1E2C39;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
+
+/* CONNECT: every tracker */
+#connect{background:linear-gradient(180deg,#fff 0%,var(--frost) 100%);overflow:hidden}
+.connect-head{max-width:820px}
+.connect-head h2{margin:18px 0 22px}
+.toggle{display:inline-flex;margin-top:34px;padding:5px;border-radius:999px;background:var(--frost2);border:1px solid var(--line)}
+.toggle button{padding:11px 20px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--muted);transition:all .3s var(--ease)}
+.toggle button[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:0 6px 16px -8px rgba(17,30,43,.6)}
+.hubstage{position:relative;margin-top:44px;display:grid;grid-template-columns:1fr 300px 1fr;gap:clamp(18px, 4vw, 64px);align-items:center}
+.hubstage svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.wires path{fill:none;stroke:var(--deep);stroke-width:1.6;stroke-opacity:0;stroke-dasharray:5 7;transition:stroke-opacity .6s}
+.together .wires path{stroke-opacity:.45;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.dev-col{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.dev{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .6s var(--ease),opacity .4s,border-color .3s}
+.dev .ic{flex-shrink:0;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--frost2)}
+.dev .ic svg{width:24px;height:24px}
+.dev b{display:block;font-size:15px;letter-spacing:-.01em}
+.dev small{display:block;font-size:12.5px;color:var(--muted)}
+.dev .ping{margin-left:auto;flex-shrink:0;font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:#FBEDE4;color:var(--warm);white-space:nowrap;transition:all .4s}
+.together .dev .ping{background:var(--sky2);color:var(--deep)}
+.apart .dev:nth-child(odd){transform:translateX(-10px) rotate(-1.2deg)}
+.apart .dev:nth-child(even){transform:translateX(8px) rotate(1deg)}
+.together .dev{border-color:#CFE3EF}
+.superhub{position:relative;z-index:1;border-radius:36px;background:var(--navy);color:#fff;padding:26px 22px;box-shadow:var(--shadow-lg);transition:transform .7s var(--ease),opacity .5s;min-height:430px;display:flex;flex-direction:column}
+.apart .superhub{opacity:.25;transform:scale(.94);filter:grayscale(.6)}
+.superhub .hb{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:-.02em}
+.superhub .hb .mark{background:var(--sky)}.superhub .hb .mark i{border-color:var(--navy)}
+.superhub .score{margin:22px 0 4px;display:flex;align-items:flex-end;gap:10px}
+.superhub .score b{font-size:64px;line-height:.9;letter-spacing:-.05em}
+.superhub .score span{font-size:13px;color:#A3B3C2;padding-bottom:6px}
+.superhub .bar{height:6px;border-radius:6px;background:#223241;overflow:hidden;margin-bottom:18px}
+.superhub .bar i{display:block;height:100%;width:78%;background:linear-gradient(90deg,var(--deep),var(--sky));border-radius:6px}
+.superhub .plan{display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.superhub .plan div{display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:#1C2B39}
+.superhub .plan div em{font-style:normal;color:var(--sky);font-weight:700;min-width:58px}
+.superhub .why{margin-top:auto;padding-top:14px;font-size:11.5px;color:#8C9BA8}
+.pledges{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.pledge{padding:24px;border-radius:22px;background:var(--navy);color:#fff}
+.pledge b{display:block;font-size:19px;letter-spacing:-.02em;margin:14px 0 6px}
+.pledge p{font-size:14.5px;color:#A3B3C2}
+.pledge .ic{width:42px;height:42px;border-radius:12px;background:#1C2B39;display:grid;place-items:center;color:var(--sky)}
+.pledge .ic svg{width:22px;height:22px}
+.manifesto{margin-top:44px;font-size:clamp(22px, 2.8vw, 34px);font-weight:700;letter-spacing:-.03em;line-height:1.2;max-width:24ch}
+.manifesto em{font-style:normal;color:var(--deep)}
+@media (max-width:980px){
+  .hubstage{grid-template-columns:1fr 1fr}
+  .superhub{grid-column:1 / -1;grid-row:1;min-height:0}
+  .hubstage svg.wires{display:none}
+  .pledges{grid-template-columns:1fr}
+}
+@media (max-width:560px){.hubstage{grid-template-columns:1fr}.dev .ping{display:none}}
+
+/* COMPARE */
+#compare{background:var(--navy);color:var(--frost)}
+#compare .eyebrow{color:var(--sky)}#compare .lead{color:#A3B3C2}
+.cmp-head{max-width:820px}
+.cmp-head h2{margin:18px 0 22px}
+.cmp{margin-top:56px;border-radius:28px;overflow:hidden;border:1px solid #2A3947}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:18px 20px;text-align:left;vertical-align:top;border-bottom:1px solid #22313F}
+.cmp thead th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8C9BA8;font-weight:700;background:#14212D}
+.cmp thead th.us{color:var(--navy);background:var(--sky)}
+.cmp tbody th{font-weight:700;color:#fff;width:24%}
+.cmp td{color:#A3B3C2;width:25%}
+.cmp td.us{background:rgba(47,126,166,.16);color:#fff;font-weight:600}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+.cmp tbody tr{transition:background .2s}
+.cmp tbody tr:hover{background:rgba(255,255,255,.03)}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:8px;vertical-align:-4px;font-size:12px;font-weight:800}
+.mk.y{background:var(--sky);color:var(--navy)}
+.mk.p{background:#3A4C5D;color:#E4C9A8}
+.mk.n{background:#3A2A28;color:#F2B8A0}
+.cmp-note{margin-top:14px}
+@media (max-width:820px){
+  .cmp table,.cmp thead,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%!important}
+  .cmp thead{display:none}
+  .cmp tbody tr{padding:18px 18px 8px;border-bottom:1px solid #22313F}
+  .cmp tbody th{padding:0 0 10px;border:0;font-size:17px}
+  .cmp td{padding:8px 0 8px 0;border:0;display:flex;gap:8px}
+  .cmp td::before{content:attr(data-l);flex-shrink:0;width:42%;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6F8293;font-weight:700;padding-top:2px}
+  .cmp td.us{background:transparent;color:var(--sky)}
+}
 /* MODAL + TOAST */
 dialog{border:0;border-radius:24px;padding:0;max-width:min(620px, calc(100vw - 32px));width:100%;box-shadow:var(--shadow-lg);color:var(--ink)}
 dialog::backdrop{background:rgba(11,20,29,.55);backdrop-filter:blur(4px)}
@@ -381,6 +473,7 @@ dialog::backdrop{background:rgba(11,20,29,.55);backdrop-filter:blur(4px)}
       <li><a href="#product">Food tracking</a></li>
       <li><a href="#vision">Vision</a></li>
       <li><a href="#health-os">Health OS</a></li>
+      <li><a href="#compare">Why us</a></li>
       <li><a class="cta" href="#early-access">Early access</a></li>
     </ul>
   </div>
@@ -458,6 +551,8 @@ dialog::backdrop{background:rgba(11,20,29,.55);backdrop-filter:blur(4px)}
           <div class="meal-meta"><span id="mealLabel">Lunch · 1:38 pm</span><button id="changeMeal">Change</button></div>
           <div class="capture" id="capture" data-mode="photo">
             <div class="plate">
+              <img class="photo" src="https://images.unsplash.com/photo-1589778655375-3e622a9fc91c?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Indian thali on a steel plate" loading="lazy" onerror="this.remove()">
+              <span class="scan" aria-hidden="true"></span>
               <svg width="200" height="104" viewBox="0 0 200 104" aria-label="Illustrated lunch plate">
                 <ellipse cx="100" cy="56" rx="92" ry="44" fill="#EEF2F6"/><ellipse cx="100" cy="54" rx="80" ry="37" fill="#fff" stroke="#E1E6EC"/>
                 <circle cx="62" cy="46" r="20" fill="#E2C391"/><circle cx="70" cy="58" r="20" fill="#D9B57F"/><circle cx="54" cy="62" r="18" fill="#E8CC9C"/>
@@ -466,17 +561,17 @@ dialog::backdrop{background:rgba(11,20,29,.55);backdrop-filter:blur(4px)}
                 <circle cx="100" cy="72" r="5" fill="#6FAF6A"/><circle cx="108" cy="66" r="4" fill="#E06B5C"/><circle cx="94" cy="64" r="4" fill="#8BC27F"/>
               </svg>
             </div>
-            <div class="voice"><div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>"Two jowar bhakri, a bowl of rajma, some salad and curd."</div></div>
-            <div class="type"><div class="typed">2 jowar bhakri, rajma, salad, curd</div></div>
+            <div class="voice"><div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>"Two roti, a katori of dal, some sabzi and a little rice."</div></div>
+            <div class="type"><div class="typed">2 roti, dal, sabzi, half katori rice</div></div>
           </div>
-          <div class="ask" id="ask">I can see 3 bhakri in the photo. How many did you have?
-            <div class="opts" role="group" aria-label="How many bhakri">
+          <div class="ask" id="ask">The photo shows 3 roti. How many did you have?
+            <div class="opts" role="group" aria-label="How many roti">
               <button data-n="2" aria-pressed="true">2</button><button data-n="3" aria-pressed="false">3</button><button data-n="other" aria-pressed="false">Other</button>
             </div>
           </div>
           <ul class="items" id="items"></ul>
-          <p class="caveat" id="caveat">Rajma is an estimate: the oil or ghee in the tadka can shift calories.</p>
-          <div class="total"><span>Meal total</span><strong id="total">≈ 570 kcal · 24 g protein</strong></div>
+          <p class="caveat" id="caveat">Dal and sabzi are estimates: the oil or ghee in the tadka can shift calories.</p>
+          <div class="total"><span>Meal total</span><strong id="total">≈ 600 kcal · 17 g protein</strong></div>
           <button class="save" id="save">Save meal</button>
         </div>
       </div>
@@ -515,7 +610,8 @@ dialog::backdrop{background:rgba(11,20,29,.55);backdrop-filter:blur(4px)}
     <h2 id="h-morning" class="reveal d1" style="margin-top:18px;max-width:14ch">It moves <span class="serif">with you.</span></h2>
     <p class="lead reveal d2" style="margin-top:22px">Over time, longevityOS is designed to open your day with a quick read on how things are going, what to eat next, and what it can take off your plate.</p>
     <div class="morning-grid">
-      <div class="scene reveal d1" role="img" aria-label="Illustration of a calm kitchen counter in early light, with a cup of filter coffee and a bowl of papaya">
+      <div class="scene reveal d1" role="img" aria-label="A home-cooked Indian meal served on a platter">
+        <img class="photo" src="https://images.unsplash.com/photo-1742281258189-3b933879867a?fm=jpg&q=70&w=1400&auto=format&fit=crop" alt="" loading="lazy" onerror="this.remove()">
         <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E7D2"/><stop offset="1" stop-color="#EFD9BE"/></linearGradient>
@@ -606,6 +702,64 @@ dialog::backdrop{background:rgba(11,20,29,.55);backdrop-filter:blur(4px)}
       </div>
     </div>
     <p class="note os-foot">The intended long-term system, not a demonstration of what is available today. Hover a context to see which agent uses it.</p>
+  </div>
+</section>
+
+
+<!-- CONNECT: every tracker -->
+<section id="connect" aria-labelledby="h-connect">
+  <div class="wrap">
+    <div class="connect-head">
+      <p class="eyebrow reveal">Every tracker you own</p>
+      <h2 id="h-connect" class="reveal d1">Eight devices. Eight apps. <span class="serif">Zero conversations.</span></h2>
+      <p class="lead reveal d2">Your ring scores your sleep. Your watch counts your steps. Your coaching app plans your workouts. Your lab sends a PDF. Each one lives in its own app, nudges you in its own way, and nudges you towards its own next device. longevityOS brings them all into one place and turns them into one plan.</p>
+      <div class="toggle reveal d3" role="group" aria-label="Compare views">
+        <button id="tApart" aria-pressed="false">Today: eight apps</button>
+        <button id="tTogether" aria-pressed="true">With longevityOS</button>
+      </div>
+    </div>
+    <div class="hubstage together" id="hubstage">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="dev-col reveal d1"><div class="dev" data-side="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="8" ry="5"/><ellipse cx="12" cy="12" rx="5" ry="2.6"/></svg></span><div><b>Ultrahuman Ring</b><small>Sleep, recovery, metabolism</small></div><span class="ping" data-a="Sleep 71" data-b="Synced">Sleep 71</span></div><div class="dev" data-side="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="8" ry="5"/><ellipse cx="12" cy="12" rx="5" ry="2.6"/></svg></span><div><b>Oura Ring</b><small>Readiness, sleep stages</small></div><span class="ping" data-a="Readiness 62" data-b="Synced">Readiness 62</span></div><div class="dev" data-side="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><div><b>Fittr</b><small>Workouts, coaching, diet plans</small></div><span class="ping" data-a="Leg day!" data-b="Synced">Leg day!</span></div><div class="dev" data-side="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14h2l1-2 1 4 1-2h1"/></svg></span><div><b>Glucose monitor</b><small>14-day CGM curves</small></div><span class="ping" data-a="Spike at 2pm" data-b="Synced">Spike at 2pm</span></div></div>
+      <div class="superhub reveal d2" id="superhub" aria-label="longevityOS combined view">
+        <div class="hb"><span class="mark"><i></i></span><span>longevity<b>OS</b></span></div>
+        <div class="score"><b id="dayScore">78</b><span>Today's readiness<br>from 8 sources</span></div>
+        <div class="bar"><i></i></div>
+        <div class="plan">
+          <div><em>Sleep</em>Short night. Push the hard workout to tomorrow.</div>
+          <div><em>Move</em>A 30-minute walk after lunch to flatten the 2pm spike.</div>
+          <div><em>Eat</em>Add 20 g protein at breakfast. Go easy on rice tonight.</div>
+          <div><em>Labs</em>ApoB is up. Doctor review booked for Friday.</div>
+        </div>
+        <p class="why">One plan from every signal, not eight scores from eight brands.</p>
+      </div>
+      <div class="dev-col reveal d3"><div class="dev" data-side="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3M12 10v2l1.5 1"/></svg></span><div><b>Smartwatch</b><small>Apple Watch, Galaxy Watch, Garmin</small></div><span class="ping" data-a="Close rings" data-b="Synced">Close rings</span></div><div class="dev" data-side="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><b>Phone</b><small>Steps, screen time, location</small></div><span class="ping" data-a="6,240 steps" data-b="Synced">6,240 steps</span></div><div class="dev" data-side="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg></span><div><b>Lab reports</b><small>Blood biomarkers, PDFs</small></div><span class="ping" data-a="ApoB high" data-b="Synced">ApoB high</span></div><div class="dev" data-side="r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="4"/><path d="M9 9a4 4 0 0 1 6 0M12 9l1.2-1.6"/></svg></span><div><b>Smart scale</b><small>Weight, body composition</small></div><span class="ping" data-a="+0.4 kg" data-b="Synced">+0.4 kg</span></div></div>
+    </div>
+    <p class="manifesto reveal">The only super health app that works <em>for you</em>, not for your hardware manufacturer.</p>
+    <div class="pledges">
+      <div class="pledge reveal d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>No device to sell</b><p>We do not make rings, watches or scales, so our advice never steers you towards our next gadget.</p></div>
+      <div class="pledge reveal d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/></svg></span><b>Every brand welcome</b><p>Keep the devices you already own and love. Switch brands any time without losing your history.</p></div>
+      <div class="pledge reveal d3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><b>Your data, your call</b><p>You choose what to connect. Export it or delete it whenever you like. We never sell it.</p></div>
+    </div>
+    <p class="note" style="margin-top:22px">Intended integrations, shown for illustration. Not part of the first release. Brand names belong to their owners; no partnership is implied.</p>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare" aria-labelledby="h-compare">
+  <div class="wrap">
+    <div class="cmp-head">
+      <p class="eyebrow reveal">Why longevityOS</p>
+      <h2 id="h-compare" class="reveal d1">Calorie counters count. Device apps chart. <span class="serif" style="color:var(--sky)">We coordinate.</span></h2>
+      <p class="lead reveal d2">Meal-log apps stop at the plate. Health apps from phone and watch makers stop at the edge of their own ecosystem. longevityOS starts where both stop: it connects everything and tells you what to do next.</p>
+    </div>
+    <div class="cmp reveal d2">
+      <table>
+        <thead><tr><th scope="col">What matters</th><th scope="col">Meal-log apps</th><th scope="col">Device health apps<br><span style="text-transform:none;letter-spacing:0;font-weight:500">e.g. Apple Health, Google Fit, Samsung Health</span></th><th scope="col" class="us">longevityOS</th></tr></thead>
+        <tbody><tr><th scope="row">Understands Indian meals</th><td data-l="Meal-log apps"><span class="mk p" aria-label="Partly">~</span>Databases often built for packaged and Western food</td><td data-l="Device health apps"><span class="mk n" aria-label="No">✕</span>Not their focus</td><td class="us" data-l="longevityOS"><span class="mk y" aria-label="Yes">✓</span>Built for roti, katori, tadka and home cooking</td></tr><tr><th scope="row">Effort to log a meal</th><td data-l="Meal-log apps"><span class="mk p" aria-label="Partly">~</span>Search, scroll and weigh each item</td><td data-l="Device health apps"><span class="mk n" aria-label="No">✕</span>Relies on other apps</td><td class="us" data-l="longevityOS"><span class="mk y" aria-label="Yes">✓</span>One photo, a voice note or a line of text</td></tr><tr><th scope="row">Works across device brands</th><td data-l="Meal-log apps"><span class="mk n" aria-label="No">✕</span>Nutrition only</td><td data-l="Device health apps"><span class="mk p" aria-label="Partly">~</span>Best inside one platform or device family</td><td class="us" data-l="longevityOS"><span class="mk y" aria-label="Yes">✓</span>Any ring, watch, phone, scale or lab report</td></tr><tr><th scope="row">Turns data into a next step</th><td data-l="Meal-log apps"><span class="mk p" aria-label="Partly">~</span>Calorie and macro totals</td><td data-l="Device health apps"><span class="mk p" aria-label="Partly">~</span>Charts, trends and rings to close</td><td class="us" data-l="longevityOS"><span class="mk y" aria-label="Yes">✓</span>A daily plan across food, movement, sleep and labs</td></tr><tr><th scope="row">Connects lab reports and doctors</th><td data-l="Meal-log apps"><span class="mk n" aria-label="No">✕</span>No</td><td data-l="Device health apps"><span class="mk p" aria-label="Partly">~</span>Limited records support</td><td class="us" data-l="longevityOS"><span class="mk y" aria-label="Yes">✓</span>Reports read in context, with doctor review</td></tr><tr><th scope="row">Fits your routines and family</th><td data-l="Meal-log apps"><span class="mk n" aria-label="No">✕</span>Generic targets</td><td data-l="Device health apps"><span class="mk n" aria-label="No">✕</span>Generic goals</td><td class="us" data-l="longevityOS"><span class="mk y" aria-label="Yes">✓</span>Plans around your schedule, kitchen and cook</td></tr><tr><th scope="row">Whose interest it serves</th><td data-l="Meal-log apps"><span class="mk p" aria-label="Partly">~</span>Ads or premium upsells</td><td data-l="Device health apps"><span class="mk p" aria-label="Partly">~</span>Built to sell and retain hardware</td><td class="us" data-l="longevityOS"><span class="mk y" aria-label="Yes">✓</span>Yours. No device to sell, data never sold</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note cmp-note">Comparison reflects typical features in each category as we understand them; individual apps vary and change over time. Product names belong to their owners.</p>
   </div>
 </section>
 
@@ -709,9 +863,9 @@ dialog::backdrop{background:rgba(11,20,29,.55);backdrop-filter:blur(4px)}
   $$("#links a").forEach(a=>a.addEventListener("click",()=>{document.body.classList.remove("menu-open"); burger.setAttribute("aria-expanded","false");}));
 
   /* active nav */
-  const navMap={problem:"problem",product:"product",life:"product",morning:"product",vision:"vision","health-os":"health-os",pillars:"health-os",roadmap:"health-os","early-access":"early-access"};
+  const navMap={problem:"problem",product:"product",life:"product",morning:"product",vision:"vision","health-os":"health-os",connect:"compare",compare:"compare",pillars:"health-os",roadmap:"health-os","early-access":"early-access"};
   const secs=$$("main section[id]");
-  const navActive=()=>{const mid=innerHeight*.5; let cur=null; secs.forEach(s=>{const r=s.getBoundingClientRect(); if(r.top<=mid&&r.bottom>mid) cur=navMap[s.id];}); $$("#links a").forEach(a=>a.classList.toggle("active",!!cur&&a.getAttribute("href")==="#"+cur)); let dk=false; secs.forEach(s=>{const r=s.getBoundingClientRect(); if(r.top<=36&&r.bottom>36) dk=s.classList.contains("dark")||s.id==="health-os"||s.id==="early-access";}); header.classList.toggle("on-dark",dk);};
+  const navActive=()=>{const mid=innerHeight*.5; let cur=null; secs.forEach(s=>{const r=s.getBoundingClientRect(); if(r.top<=mid&&r.bottom>mid) cur=navMap[s.id];}); $$("#links a").forEach(a=>a.classList.toggle("active",!!cur&&a.getAttribute("href")==="#"+cur)); let dk=false; secs.forEach(s=>{const r=s.getBoundingClientRect(); if(r.top<=36&&r.bottom>36) dk=s.classList.contains("dark")||s.id==="health-os"||s.id==="early-access"||s.id==="compare";}); header.classList.toggle("on-dark",dk);};
   addEventListener("scroll",navActive,{passive:true});
 
   /* reveal */
@@ -733,10 +887,10 @@ dialog::backdrop{background:rgba(11,20,29,.55);backdrop-filter:blur(4px)}
   const hints={photo:"Take one photo of your plate. We suggest what is on it, and you confirm the portions.",voice:"Just say what you ate. We turn your words into items and portions for you to check.",type:"Type it the way you would text a friend. We do the rest, and you review it."};
   $$(".mode").forEach(b=>b.addEventListener("click",()=>{$$(".mode").forEach(x=>x.setAttribute("aria-pressed",x===b)); $("#capture").dataset.mode=b.dataset.mode; $("#modeHint").textContent=hints[b.dataset.mode]; $("#ask").style.display=b.dataset.mode==="photo"?"block":"none";}));
   const food=[
-    {k:"bhakri",name:"Jowar bhakri",unit:"pc",step:1,qty:2,kcal:110,p:3},
-    {k:"rajma",name:"Rajma",unit:"katori",step:.5,qty:1,kcal:210,p:11,est:true},
-    {k:"salad",name:"Kachumber salad",unit:"bowl",step:.5,qty:1,kcal:40,p:1},
-    {k:"curd",name:"Curd",unit:"katori",step:.5,qty:1,kcal:100,p:6}
+    {k:"bhakri",name:"Roti",unit:"pc",step:1,qty:2,kcal:100,p:3},
+    {k:"rajma",name:"Dal",unit:"katori",step:.5,qty:1,kcal:180,p:9,est:true},
+    {k:"salad",name:"Sabzi",unit:"katori",step:.5,qty:1,kcal:120,p:3,est:true},
+    {k:"curd",name:"Rice",unit:"katori",step:.5,qty:.5,kcal:200,p:4}
   ];
   const extras=[{k:"papad",name:"Roasted papad",unit:"pc",step:1,qty:1,kcal:35,p:2},{k:"ghee",name:"Ghee",unit:"tsp",step:1,qty:1,kcal:45,p:0,est:true}];
   const fmtQ=(q,u)=>{const s=q===.5?"½":(q%1? (Math.floor(q)+"½"):String(q)); return s+" "+u;};
@@ -751,7 +905,7 @@ dialog::backdrop{background:rgba(11,20,29,.55);backdrop-filter:blur(4px)}
   }
   $("#items").addEventListener("click",e=>{const b=e.target.closest("button[data-i]"); if(!b)return; const f=food[b.dataset.i]; f.qty=Math.max(0,Math.round((f.qty+Number(b.dataset.d)*f.step)*2)/2); if(f.qty===0){food.splice(b.dataset.i,1); toast(f.name+" removed");} if(f.k==="bhakri") syncAsk(); renderItems();});
   function syncAsk(){const b=food.find(f=>f.k==="bhakri"); const n=b?b.qty:0; $$("#ask .opts button").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.n==String(n))||(x.dataset.n==="other"&&n!==2&&n!==3)));}
-  $$("#ask .opts button").forEach(b=>b.addEventListener("click",()=>{let b2=food.find(f=>f.k==="bhakri"); if(!b2){b2={k:"bhakri",name:"Jowar bhakri",unit:"pc",step:1,qty:2,kcal:110,p:3}; food.unshift(b2);} if(b.dataset.n==="other"){b2.qty=b2.qty===2||b2.qty===3?1:b2.qty; toast("Adjust the count with + and −");} else b2.qty=Number(b.dataset.n); syncAsk(); renderItems();}));
+  $$("#ask .opts button").forEach(b=>b.addEventListener("click",()=>{let b2=food.find(f=>f.k==="bhakri"); if(!b2){b2={k:"bhakri",name:"Roti",unit:"pc",step:1,qty:2,kcal:100,p:3}; food.unshift(b2);} if(b.dataset.n==="other"){b2.qty=b2.qty===2||b2.qty===3?1:b2.qty; toast("Adjust the count with + and −");} else b2.qty=Number(b.dataset.n); syncAsk(); renderItems();}));
   $("#addItem").addEventListener("click",()=>{const x=extras.find(e=>!food.some(f=>f.k===e.k)); if(!x){toast("Nothing more to suggest for this meal");return;} food.push(Object.assign({},x)); renderItems(); toast(x.name+" added");});
   const meals=["Lunch · 1:38 pm","Dinner · 8:10 pm","Breakfast · 8:05 am","Snack · 5:20 pm"]; let mi=0;
   $("#changeMeal").addEventListener("click",()=>{mi=(mi+1)%meals.length; $("#mealLabel").textContent=meals[mi];});
@@ -780,6 +934,16 @@ dialog::backdrop{background:rgba(11,20,29,.55);backdrop-filter:blur(4px)}
   const link=k=>$$(".node").forEach(n=>n.classList.toggle("hl",n.dataset.k===k));
   $$(".node").forEach(n=>{n.addEventListener("mouseenter",()=>link(n.dataset.k)); n.addEventListener("mouseleave",()=>link(null)); n.addEventListener("click",()=>link(n.dataset.k));});
 
+
+  /* connect: trackers */
+  const stage=$("#hubstage"), wires=$("#wires"), hub=$("#superhub");
+  function drawWires(){ if(!stage||getComputedStyle(wires).display==="none"){return;} const sr=stage.getBoundingClientRect(), hr=hub.getBoundingClientRect(); wires.setAttribute("viewBox",`0 0 ${sr.width} ${sr.height}`); let d="";
+    $$(".dev",stage).forEach(el=>{const r=el.getBoundingClientRect(); const l=el.dataset.side==="l"; const x1=(l?r.right:r.left)-sr.left, y1=r.top+r.height/2-sr.top; const x2=(l?hr.left:hr.right)-sr.left, y2=hr.top+hr.height/2-sr.top; const mx=(x1+x2)/2; d+=`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;}); wires.innerHTML=d; }
+  function setMode(together){stage.classList.toggle("together",together); stage.classList.toggle("apart",!together); $("#tTogether").setAttribute("aria-pressed",together); $("#tApart").setAttribute("aria-pressed",!together);
+    $$(".ping",stage).forEach(p=>p.textContent=together?p.dataset.b:p.dataset.a); setTimeout(drawWires,650);}
+  $("#tApart").addEventListener("click",()=>setMode(false)); $("#tTogether").addEventListener("click",()=>setMode(true));
+  setMode(false); onView(stage,()=>setTimeout(()=>setMode(true),1200),.3);
+  addEventListener("resize",drawWires); setTimeout(drawWires,400);
   /* pillars */
   const P=[
     ["Your life, connected.","Food, movement, sleep, health records, goals, routines and preferences. A personal health model that brings together the information you decide to share.",["Food","Movement","Sleep","Records","Goals"]],
